@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  --bg-app: #F4F6F9;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --brand-primary: #0F766E;
+  --brand-hover: #115E59;
+  --brand-soft: #F0FDFA;
+  --accent-amber: #B45309;
+  --accent-amber-bg: #FFFBEB;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.pro-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.premium-banner {
+  background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.25);
+}
+
+.btn-pro-primary {
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.18s ease;
+}
+
+.btn-pro-primary:hover {
+  background: var(--brand-hover);
+  transform: translateY(-1px);
+}
+
+.menu-pill {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
