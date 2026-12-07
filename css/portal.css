@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-portal: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --ink-navy: #0F172A;
+  --ink-slate: #64748B;
+  --accent-indigo: #1D4ED8;
+  --line-slate: #E2E8F0;
+}
+
+body {
+  background-color: var(--bg-portal);
+  color: var(--ink-navy);
+  font-family: 'DM Sans', sans-serif;
+  margin: 0;
+}
+
+.font-portal {
+  font-family: 'Fraunces', serif;
+}
+
+.portal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--line-slate);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.btn-indigo {
+  background: var(--accent-indigo);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-indigo:hover {
+  background: #1E40AF;
+}
