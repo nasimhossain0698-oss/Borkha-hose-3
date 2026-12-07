@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Checkout | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-5xl mx-auto px-4 py-10">
+    <h1 class="font-boutique text-4xl font-bold text-stone-900 mb-6">Checkout</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form onsubmit="handleCheckout(event)" class="boutique-card p-6 space-y-3.5 text-xs">
+        <div><label class="font-semibold text-stone-700 block mb-1">Full Name *</label><input type="text" id="co-name" required class="w-full border border-stone-300 rounded-lg px-3 py-2.5"></div>
+        <div><label class="font-semibold text-stone-700 block mb-1">Phone Number *</label><input type="tel" id="co-phone" required class="w-full border border-stone-300 rounded-lg px-3 py-2.5"></div>
+        <div><label class="font-semibold text-stone-700 block mb-1">Delivery Address *</label><input type="text" id="co-address" required class="w-full border border-stone-300 rounded-lg px-3 py-2.5"></div>
+        <div>
+          <label class="font-semibold text-stone-700 block mb-1">Delivery Zone</label>
+          <select id="co-zone" onchange="renderSummary()" class="w-full border border-stone-300 rounded-lg px-3 py-2.5">
+            <option value="70">Inside Dhaka (৳70)</option>
+            <option value="130">Outside Dhaka (৳130)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full btn-terracotta py-3 text-xs">Confirm Order</button>
+      </form>
+      <div id="co-summary" class="boutique-card p-6 h-fit"></div>
+    </div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    function renderSummary() {
+      const cart = DataService.getCart();
+      const zone = parseInt(document.getElementById("co-zone").value) || 70;
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("co-summary").innerHTML = `
+        <h2 class="font-boutique text-2xl font-bold text-stone-900 mb-3">Order Summary</h2>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between"><span>Items (${cart.reduce((s, i) => s + i.qty, 0)})</span><span>৳${sub.toLocaleString()}</span></div>
+          <div class="flex justify-between"><span>Delivery</span><span>৳${zone}</span></div>
+          <div class="flex justify-between text-base font-bold text-stone-900 pt-2 border-t border-stone-200"><span>Total</span><span>৳${(sub + zone).toLocaleString()}</span></div>
+        </div>
+      `;
+    }
+    async function handleCheckout(e) {
+      e.preventDefault();
+      const cart = DataService.getCart();
+      if (!cart.length) { alert("Cart is empty!"); return; }
+      const zone = parseInt(document.getElementById("co-zone").value) || 70;
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const order = await DataService.createOrder({
+        source: "Checkout",
+        customerName: document.getElementById("co-name").value,
+        phone: document.getElementById("co-phone").value,
+        address: document.getElementById("co-address").value,
+        deliveryCharge: zone,
+        totalAmount: sub + zone,
+        items: cart
+      });
+      DataService.clearCart();
+      alert(`Order Confirmed! ID: ${order.orderId}`);
+      window.location.href = "my-account.html";
+    }
+    document.addEventListener("DOMContentLoaded", () => { renderSharedLayout("boutique"); renderSummary(); });
+  </script>
+</body>
+</html>

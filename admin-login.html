@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console Sign In | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin-pro.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-md mx-auto px-4 py-14">
+    <div class="pro-card p-7">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700"><i class="fa-solid fa-shield-halved mr-1"></i> Admin Authentication</span>
+        <span class="text-[11px] bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded font-medium">Staff Only</span>
+      </div>
+      <h1 class="text-2xl font-bold text-slate-900">Operations Console Login</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Manage product posts, pricing/stock inventory, and customer orders.</p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Admin Username</label>
+          <input type="text" id="a-user" required value="admin" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 font-mono-code">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Password</label>
+          <input type="password" id="a-pass" required value="123456" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 font-mono-code">
+        </div>
+        <div class="bg-teal-50 border border-teal-200 text-teal-900 rounded-lg p-2.5 text-[11px]">
+          Default Login: <span class="font-mono-code font-bold">admin</span> / <span class="font-mono-code font-bold">123456</span>
+        </div>
+        <button type="submit" class="w-full btn-pro-primary py-3 text-xs">Sign In to Admin Dashboard</button>
+      </form>
+    </div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    if (DataService.isAdminLoggedIn()) window.location.href = "admin-dashboard.html";
+    document.addEventListener("DOMContentLoaded", () => renderSharedLayout("admin"));
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      if (DataService.loginAdmin(document.getElementById("a-user").value.trim(), document.getElementById("a-pass").value.trim())) {
+        window.location.href = "admin-dashboard.html";
+      } else {
+        alert("Invalid credentials! Use admin / 123456");
+      }
+    }
+  </script>
+</body>
+</html>

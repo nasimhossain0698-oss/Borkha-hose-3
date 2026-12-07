@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Cart | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="font-boutique text-4xl font-bold text-stone-900 mb-6">Shopping Cart</h1>
+    <div id="cart-box"></div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    function renderCart() {
+      const cart = DataService.getCart();
+      const box = document.getElementById("cart-box");
+      if (!cart.length) {
+        box.innerHTML = `<div class="boutique-card p-10 text-center"><p class="text-sm text-stone-500 mb-4">Your cart is empty.</p><a href="shop-grid.html" class="btn-terracotta px-5 py-2.5 text-xs">Browse Products</a></div>`;
+        return;
+      }
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      box.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-3">
+            ${cart.map(i => `
+              <div class="boutique-card p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <img src="${i.image}" class="w-16 h-20 object-cover rounded-lg">
+                  <div>
+                    <h3 class="font-semibold text-sm text-stone-900">${i.name}</h3>
+                    <p class="text-xs text-stone-500">Size: ${i.size} • Color: ${i.color}</p>
+                    <strong class="text-sm text-stone-900 block mt-1">৳${i.price.toLocaleString()}</strong>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="DataService.updateCartQty('${i.key}', -1); renderCart();" class="w-7 h-7 rounded bg-stone-100 font-bold">-</button>
+                  <span class="text-xs px-1">${i.qty}</span>
+                  <button onclick="DataService.updateCartQty('${i.key}', 1); renderCart();" class="w-7 h-7 rounded bg-stone-100 font-bold">+</button>
+                  <button onclick="DataService.removeFromCart('${i.key}'); renderCart();" class="text-rose-600 ml-2"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="boutique-card p-6 h-fit">
+            <h2 class="font-boutique text-2xl font-bold text-stone-900 mb-3">Summary</h2>
+            <div class="flex justify-between text-sm py-2 border-b border-stone-100"><span>Subtotal</span><strong>৳${sub.toLocaleString()}</strong></div>
+            <a href="checkout.html" class="block text-center btn-terracotta py-2.5 text-xs mt-4">Proceed to Checkout</a>
+          </div>
+        </div>
+      `;
+    }
+    document.addEventListener("DOMContentLoaded", () => { renderSharedLayout("boutique"); renderCart(); });
+  </script>
+</body>
+</html>

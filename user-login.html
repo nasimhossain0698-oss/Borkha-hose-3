@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-4xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+    <div class="portal-card p-7">
+      <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Customer Portal</span>
+      <h1 class="font-portal text-3xl font-bold text-slate-900 mt-1">Sign In to Your Account</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Access your order status, saved profile, and wishlist.</p>
+
+      <form onsubmit="handleUserLogin(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Full Name *</label>
+          <input type="text" id="u-name" required placeholder="Your Name" class="w-full border border-slate-300 rounded-lg px-3 py-2.5">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Email Address *</label>
+          <input type="email" id="u-email" required placeholder="name@example.com" class="w-full border border-slate-300 rounded-lg px-3 py-2.5">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Password *</label>
+          <input type="password" required placeholder="••••••••" class="w-full border border-slate-300 rounded-lg px-3 py-2.5">
+        </div>
+        <button type="submit" class="w-full btn-indigo py-3 text-xs">Login to My Account</button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-slate-100 flex justify-between text-xs text-slate-500">
+        <span>Store Admin?</span>
+        <a href="admin-login.html" class="text-blue-700 font-semibold hover:underline">Admin Sign In →</a>
+      </div>
+    </div>
+
+    <div class="portal-card p-7 bg-blue-50/50 border-blue-100">
+      <h2 class="font-portal text-2xl font-bold text-slate-900">Why Sign In?</h2>
+      <ul class="space-y-2.5 text-xs text-slate-600 mt-4">
+        <li><i class="fa-solid fa-check text-blue-700 mr-2"></i>Track all your Abaya, Shirt & Fabric orders in one place</li>
+        <li><i class="fa-solid fa-check text-blue-700 mr-2"></i>Auto-fill your name in Easy Order popups</li>
+        <li><i class="fa-solid fa-check text-blue-700 mr-2"></i>Keep your wishlist synced across pages</li>
+      </ul>
+    </div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => renderSharedLayout("portal"));
+    function handleUserLogin(e) {
+      e.preventDefault();
+      DataService.loginUser(document.getElementById("u-email").value, document.getElementById("u-name").value);
+      window.location.href = "my-account.html";
+    }
+  </script>
+</body>
+</html>

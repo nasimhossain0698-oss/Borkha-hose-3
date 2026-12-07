@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Product Details | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-7xl mx-auto px-4 py-10">
+    <div id="product-detail-box" class="grid grid-cols-1 lg:grid-cols-2 gap-10 bg-white border border-stone-200 rounded-2xl p-6 md:p-8"></div>
+    <div class="mt-12">
+      <h2 class="font-boutique text-3xl font-bold text-stone-900 mb-5">More From Store</h2>
+      <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const product = DataService.getProductById(params.get("id") || "prod-1");
+    let selSize = product.sizes[0];
+    let selColor = product.colors[0].name;
+
+    function renderDetail() {
+      document.getElementById("product-detail-box").innerHTML = `
+        <div>
+          <img id="main-img" src="${product.images[0]}" class="w-full h-[430px] object-cover rounded-xl">
+          <div class="flex gap-2.5 mt-3">
+            ${product.images.map(img => `<img src="${img}" onclick="document.getElementById('main-img').src='${img}'" class="w-20 h-24 object-cover rounded-lg border border-stone-200 cursor-pointer">`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#B4532A]">${product.category}</span>
+            <h1 class="font-boutique text-4xl font-bold text-stone-900 mt-1">${product.name}</h1>
+            <div class="flex items-center gap-3 mt-2">
+              <strong class="text-2xl font-bold text-stone-900">৳${product.price.toLocaleString()}</strong>
+              ${product.oldPrice ? `<span class="text-sm text-stone-400 line-through">৳${product.oldPrice.toLocaleString()}</span>` : ""}
+            </div>
+            <p class="text-sm text-stone-600 mt-4 leading-relaxed">${product.description}</p>
+            <p class="text-xs bg-stone-50 border border-stone-200 rounded-lg p-3 mt-4 text-stone-700"><strong>Care:</strong> ${product.fabricCare}</p>
+
+            <div class="mt-5">
+              <label class="text-xs font-semibold text-stone-700 block mb-2">Size / Length:</label>
+              <div class="flex flex-wrap gap-2">
+                ${product.sizes.map(s => `<button onclick="selSize='${s}'; renderDetail();" class="px-3.5 py-1.5 rounded-lg text-xs border ${selSize===s ? 'bg-[#B4532A] text-white border-[#B4532A]' : 'bg-white text-stone-700 border-stone-300'}">${s}</button>`).join("")}
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label class="text-xs font-semibold text-stone-700 block mb-2">Color:</label>
+              <div class="flex flex-wrap gap-2">
+                ${product.colors.map(c => `<button onclick="selColor='${c.name}'; renderDetail();" class="px-3.5 py-1.5 rounded-lg text-xs border ${selColor===c.name ? 'border-[#1B4D3E] bg-[#ECFDF5] text-[#1B4D3E] font-semibold' : 'border-stone-300 text-stone-700'}">${c.name}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7">
+            <button onclick="openEasyOrder('${product.id}')" class="btn-terracotta py-3 text-xs"><i class="fa-solid fa-bolt mr-1"></i> Easy Order (COD)</button>
+            <button onclick="DataService.addToCart('${product.id}', selSize, selColor, 1); alert('Added to Cart!');" class="btn-emerald-soft py-3 text-xs">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("related-grid").innerHTML = DataService.getProducts().filter(p => p.id !== product.id).slice(0, 4).map(createBoutiqueCardHTML).join("");
+    }
+    document.addEventListener("DOMContentLoaded", () => { renderSharedLayout("boutique"); renderDetail(); });
+  </script>
+</body>
+</html>

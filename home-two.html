@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Sage Lookbook | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/editorial.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div class="lookbook-panel p-8">
+      <span class="text-xs uppercase tracking-widest text-emerald-800 font-semibold">Edition 02 • Sage Lookbook</span>
+      <h1 class="font-lookbook text-5xl md:text-6xl text-stone-900 mt-2 leading-none">Soft Drapes & Tailored Form</h1>
+      <p class="text-sm text-stone-600 mt-4">A calm daylight editorial layout for exploring abayas, formal shirts, and unstitched textiles.</p>
+      <div class="flex gap-3 mt-6">
+        <a href="shop-grid.html" class="btn-forest px-5 py-2.5 text-xs">Explore Grid</a>
+        <a href="shop-list.html" class="border border-stone-300 bg-white px-5 py-2.5 text-xs font-semibold text-stone-800">List Catalog</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80" class="w-full h-72 object-cover lookbook-panel">
+      <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80" class="w-full h-72 object-cover lookbook-panel">
+    </div>
+  </section>
+  <section class="max-w-7xl mx-auto px-4 pb-12">
+    <div id="home-two-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    function renderPageProducts() {
+      document.getElementById("home-two-grid").innerHTML = DataService.getProducts().map(p => `
+        <div class="lookbook-panel p-4 flex flex-col justify-between">
+          <div>
+            <a href="product-details.html?id=${p.id}"><img src="${p.images[0]}" class="w-full h-64 object-cover mb-3"></a>
+            <span class="text-[11px] uppercase tracking-wider text-emerald-800 font-semibold">${p.category}</span>
+            <h3 class="font-lookbook text-2xl text-stone-900 mt-0.5">${p.name}</h3>
+            <p class="text-sm font-bold text-stone-900 mt-1">৳${p.price.toLocaleString()}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button onclick="openEasyOrder('${p.id}')" class="btn-forest py-2 text-xs">Easy Order</button>
+            <button onclick="DataService.addToCart('${p.id}'); alert('Added!');" class="border border-stone-300 py-2 text-xs font-medium">+ Add Cart</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    document.addEventListener("DOMContentLoaded", () => { renderSharedLayout("editorial"); renderPageProducts(); });
+  </script>
+</body>
+</html>

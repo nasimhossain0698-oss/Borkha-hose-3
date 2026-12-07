@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Shop Grid | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-7xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-6 pb-4 border-b border-stone-200">
+      <h1 class="font-boutique text-4xl font-bold text-stone-900">Shop Grid View</h1>
+      <div class="flex items-center gap-2.5 text-xs">
+        <select id="cat-filter" onchange="renderPageProducts()" class="bg-white border border-stone-300 rounded-lg px-3 py-2">
+          <option value="All">All Categories</option>
+          <option value="Abaya/Borka">Abaya / Borka</option>
+          <option value="Shirts">Shirts</option>
+          <option value="Fabrics">Fabrics</option>
+        </select>
+        <select id="sort-filter" onchange="renderPageProducts()" class="bg-white border border-stone-300 rounded-lg px-3 py-2">
+          <option value="default">Sort: Latest</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+        <a href="shop-list.html" class="bg-white border border-stone-300 rounded-lg px-3 py-2 font-semibold"><i class="fa-solid fa-list mr-1"></i> List</a>
+      </div>
+    </div>
+    <div id="shop-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    function renderPageProducts() {
+      const cat = document.getElementById("cat-filter").value;
+      const sort = document.getElementById("sort-filter").value;
+      let list = [...DataService.getProducts()];
+      if (cat !== "All") list = list.filter(p => p.category === cat);
+      if (sort === "low") list.sort((a, b) => a.price - b.price);
+      if (sort === "high") list.sort((a, b) => b.price - a.price);
+      document.getElementById("shop-grid-container").innerHTML = list.map(createBoutiqueCardHTML).join("");
+    }
+    document.addEventListener("DOMContentLoaded", () => { renderSharedLayout("boutique"); renderPageProducts(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium E-Commerce Dashboard | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin-pro.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <section class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Executive Header -->
+    <div class="premium-banner p-6 mb-6 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-[11px] font-mono-code uppercase tracking-wider bg-teal-400/20 text-teal-200 border border-teal-300/30 px-2.5 py-0.5 rounded-full">
+            Premium Commerce Suite
+          </span>
+          <span class="text-[11px] font-mono-code text-slate-300">Noor Textile House • Live Operations</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">E-Commerce Command Center</h1>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Verify pending orders, manage live inventory & pricing, and publish new collection drops.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <button type="button" onclick="switchAdminMenu('pending')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow">
+          <i class="fa-solid fa-bell"></i>
+          <span>Pending Confirm</span>
+          <span id="banner-pending-count" class="font-mono-code bg-slate-950/15 px-1.5 py-0.5 rounded">0</span>
+        </button>
+        <a href="index.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 px-3.5 py-2.5 rounded-xl font-semibold">
+          Storefront ↗
+        </a>
+        <button type="button" onclick="DataService.logoutAdmin(); window.location.href='admin-login.html';" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 border border-rose-400/30 px-3.5 py-2.5 rounded-xl font-semibold">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Strip -->
+    <div id="kpi-row" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
+
+    <!-- Main Console Grid: Left Menu & Post Form + Right Dedicated Views -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Rail: Navigation Menu + Quick Product Publisher -->
+      <div class="lg:col-span-4 space-y-6">
+        <!-- Menu Card -->
+        <div class="pro-card p-4">
+          <div class="text-[11px] font-mono-code uppercase tracking-wider text-slate-400 px-2 pb-2">Dashboard Menu</div>
+          <nav class="space-y-1.5 text-xs" aria-label="Admin Dashboard Navigation">
+            <button type="button" id="menu-btn-pending" onclick="switchAdminMenu('pending')" class="menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-amber-500 text-slate-950">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Pending Order Confirm</span>
+              </span>
+              <span id="menu-pending-badge" class="font-mono-code bg-slate-950/15 px-2 py-0.5 rounded-md text-[11px]">0</span>
+            </button>
+
+            <button type="button" id="menu-btn-orders" onclick="switchAdminMenu('orders')" class="menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-slate-50 text-slate-700 hover:bg-slate-100">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-teal-700"></i>
+                <span>All Customer Orders</span>
+              </span>
+              <span id="menu-all-badge" class="font-mono-code bg-white border border-slate-200 px-2 py-0.5 rounded-md text-[11px] text-slate-700">0</span>
+            </button>
+
+            <button type="button" id="menu-btn-products" onclick="switchAdminMenu('products')" class="menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-slate-50 text-slate-700 hover:bg-slate-100">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-boxes-stacked text-teal-700"></i>
+                <span>Inventory & Pricing</span>
+              </span>
+              <span id="menu-prod-badge" class="font-mono-code bg-white border border-slate-200 px-2 py-0.5 rounded-md text-[11px] text-slate-700">0</span>
+            </button>
+
+            <button type="button" id="menu-btn-overview" onclick="switchAdminMenu('overview')" class="menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-slate-50 text-slate-700 hover:bg-slate-100">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-slate-600"></i>
+                <span>Full Workspace View</span>
+              </span>
+              <span class="text-[10px] font-mono-code text-slate-400">ALL</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Post New Product -->
+        <div class="pro-card p-5">
+          <h2 class="text-base font-bold text-slate-900 pb-3 border-b border-slate-100 mb-4 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+            <span>Publish New Product</span>
+          </h2>
+          <form id="create-prod-form" onsubmit="handleCreateProduct(event)" class="space-y-3 text-xs">
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Product Name *</label>
+              <input type="text" id="np-name" required placeholder="Dubai Silk Abaya / Cotton Shirt" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-teal-600">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Category *</label>
+                <select id="np-cat" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+                  <option value="Abaya/Borka">Abaya/Borka</option>
+                  <option value="Shirts">Shirts</option>
+                  <option value="Fabrics">Fabrics</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Badge</label>
+                <input type="text" id="np-badge" value="New" class="w-full border border-slate-300 rounded-lg px-2.5 py-2">
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Price (৳) *</label>
+                <input type="number" id="np-price" required placeholder="2400" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 font-mono-code">
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Old Price</label>
+                <input type="number" id="np-old" placeholder="2900" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 font-mono-code">
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Stock</label>
+                <input type="number" id="np-stock" value="30" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 font-mono-code">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Sizes</label>
+                <input type="text" id="np-sizes" value="52, 54, 56" class="w-full border border-slate-300 rounded-lg px-2.5 py-2">
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Colors</label>
+                <input type="text" id="np-colors" value="Black, Olive" class="w-full border border-slate-300 rounded-lg px-2.5 py-2">
+              </div>
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Image URL *</label>
+              <input type="text" id="np-img" required value="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=85" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-mono-code text-[11px]">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700 block mb-1">Short Description</label>
+              <textarea id="np-desc" rows="2" placeholder="Fabric quality, length, notes..." class="w-full border border-slate-300 rounded-lg px-3 py-2"></textarea>
+            </div>
+            <button type="submit" class="w-full btn-pro-primary py-2.5 text-xs">Publish to Live Store</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Main Workspace -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Dedicated Pending Order Confirm Panel -->
+        <div id="panel-pending-confirm" class="pro-card p-5 border-amber-300/80">
+          <div class="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-100 mb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <h2 class="text-base font-bold text-slate-900">Pending Order Confirm Queue</h2>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Dedicated confirmation queue for incoming orders awaiting approval.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pending-confirm-pill" class="text-xs font-mono-code bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-semibold">0 pending</span>
+              <button type="button" onclick="confirmAllPending()" id="btn-confirm-all" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+                <i class="fa-solid fa-check-double mr-1"></i> Confirm All
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px] bg-slate-50/70">
+                  <th class="py-2.5 px-3 rounded-tl-lg">Order ID</th>
+                  <th class="py-2.5 px-3">Customer & Delivery</th>
+                  <th class="py-2.5 px-3">Items</th>
+                  <th class="py-2.5 px-3">Total</th>
+                  <th class="py-2.5 px-3 text-right rounded-tr-lg">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pending-confirm-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- All Orders Panel -->
+        <div id="panel-all-orders" class="pro-card p-5">
+          <div class="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-100 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">All Customer Orders</h2>
+              <p class="text-[11px] text-slate-500">Filter by order status or search by Order ID, customer name, or phone.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <input id="order-search" type="text" oninput="renderDashboard()" placeholder="Search ID, name, phone..." class="border border-slate-300 rounded-lg px-3 py-1.5 w-44 focus:outline-none focus:border-teal-600">
+              <select id="order-status-filter" onchange="renderDashboard()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <span id="order-count-pill" class="text-xs font-mono-code bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">0 orders</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px] bg-slate-50/70">
+                  <th class="py-2.5 px-3 rounded-tl-lg">Order ID</th>
+                  <th class="py-2.5 px-3">Customer</th>
+                  <th class="py-2.5 px-3">Items</th>
+                  <th class="py-2.5 px-3">Total</th>
+                  <th class="py-2.5 px-3 rounded-tr-lg">Status</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Catalog & Inventory Panel -->
+        <div id="panel-products-list" class="pro-card p-5">
+          <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Published Products & Inventory</h2>
+              <p class="text-[11px] text-slate-500">Update price (৳) or stock levels directly and save changes immediately.</p>
+            </div>
+            <span id="prod-count-pill" class="text-xs font-mono-code bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full">0 items</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px] bg-slate-50/70">
+                  <th class="py-2.5 px-3 rounded-tl-lg">Product</th>
+                  <th class="py-2.5 px-3">Category</th>
+                  <th class="py-2.5 px-3">Price (৳)</th>
+                  <th class="py-2.5 px-3">Stock</th>
+                  <th class="py-2.5 px-3 text-right rounded-tr-lg">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    if (!DataService.isAdminLoggedIn()) window.location.href = "admin-login.html";
+
+    let activeAdminMenu = "pending";
+
+    function switchAdminMenu(tab) {
+      activeAdminMenu = tab;
+      const items = [
+        { id: "menu-btn-pending", key: "pending", active: "menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-amber-500 text-slate-950 shadow-sm" },
+        { id: "menu-btn-orders", key: "orders", active: "menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-teal-700 text-white shadow-sm" },
+        { id: "menu-btn-products", key: "products", active: "menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-teal-700 text-white shadow-sm" },
+        { id: "menu-btn-overview", key: "overview", active: "menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-slate-900 text-white shadow-sm" }
+      ];
+      const idleCls = "menu-pill w-full px-3.5 py-2.5 flex items-center justify-between bg-slate-50 text-slate-700 hover:bg-slate-100";
+
+      items.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el) el.className = item.key === tab ? item.active : idleCls;
+      });
+
+      const showPending = tab === "pending" || tab === "overview";
+      const showOrders = tab === "orders" || tab === "overview";
+      const showProducts = tab === "products" || tab === "overview";
+
+      document.getElementById("panel-pending-confirm").style.display = showPending ? "block" : "none";
+      document.getElementById("panel-all-orders").style.display = showOrders ? "block" : "none";
+      document.getElementById("panel-products-list").style.display = showProducts ? "block" : "none";
+    }
+
+    function confirmPendingOrder(orderId) {
+      DataService.updateOrderStatus(orderId, "Confirmed");
+      renderDashboard();
+    }
+
+    function confirmAllPending() {
+      const pending = DataService.getOrders().filter(o => o.status === "Pending");
+      pending.forEach(o => DataService.updateOrderStatus(o.orderId, "Confirmed"));
+      renderDashboard();
+    }
+
+    function statusBadgeClass(status) {
+      switch (status) {
+        case "Confirmed": return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        case "Shipped": return "bg-sky-50 text-sky-700 border-sky-200";
+        case "Delivered": return "bg-teal-50 text-teal-800 border-teal-200";
+        case "Cancelled": return "bg-rose-50 text-rose-700 border-rose-200";
+        default: return "bg-amber-50 text-amber-800 border-amber-200";
+      }
+    }
+
+    function renderDashboard() {
+      const products = DataService.getProducts();
+      const allOrders = DataService.getOrders();
+      const pendingOrders = allOrders.filter(o => o.status === "Pending");
+      const confirmedRevenue = allOrders
+        .filter(o => o.status !== "Cancelled")
+        .reduce((s, o) => s + (o.totalAmount || 0), 0);
+      const pendingCount = pendingOrders.length;
+
+      document.getElementById("kpi-row").innerHTML = [
+        ["Active Revenue", "৳" + confirmedRevenue.toLocaleString(), "text-slate-900", "fa-coins text-teal-700"],
+        ["Pending Confirm", pendingCount, "text-amber-700", "fa-clock text-amber-600"],
+        ["Total Orders", allOrders.length, "text-teal-800", "fa-receipt text-teal-700"],
+        ["Catalog Items", products.length, "text-slate-900", "fa-shirt text-slate-700"]
+      ].map(([label, val, cls, icon]) => `
+        <div class="pro-card p-4 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-medium text-slate-500 block">${label}</span>
+            <div class="text-2xl font-extrabold font-mono-code ${cls} mt-1">${val}</div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-base">
+            <i class="fa-solid ${icon}"></i>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("banner-pending-count").textContent = String(pendingCount);
+      document.getElementById("menu-pending-badge").textContent = String(pendingCount);
+      document.getElementById("menu-all-badge").textContent = String(allOrders.length);
+      document.getElementById("menu-prod-badge").textContent = String(products.length);
+      document.getElementById("pending-confirm-pill").textContent = `${pendingCount} pending`;
+      document.getElementById("prod-count-pill").textContent = `${products.length} items`;
+
+      const confirmAllBtn = document.getElementById("btn-confirm-all");
+      if (confirmAllBtn) confirmAllBtn.classList.toggle("hidden", pendingCount === 0);
+
+      const pConfirmBody = document.getElementById("pending-confirm-tbody");
+      pConfirmBody.innerHTML = pendingOrders.length ? pendingOrders.map(o => `
+        <tr class="hover:bg-amber-50/30">
+          <td class="py-3 px-3 font-mono-code font-bold text-amber-800 whitespace-nowrap">${o.orderId}</td>
+          <td class="py-3 px-3">
+            <div class="font-semibold text-slate-900">${o.customerName}</div>
+            <div class="text-slate-500">${o.phone} • ${o.address}</div>
+          </td>
+          <td class="py-3 px-3 text-slate-600 max-w-xs">${o.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", ")}</td>
+          <td class="py-3 px-3 font-mono-code font-bold text-slate-900 whitespace-nowrap">৳${o.totalAmount.toLocaleString()}</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
+            <button type="button" onclick="confirmPendingOrder('${o.orderId}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-semibold shadow-sm">
+              <i class="fa-solid fa-check mr-1"></i> Confirm Order
+            </button>
+            <button type="button" onclick="DataService.updateOrderStatus('${o.orderId}', 'Cancelled'); renderDashboard();" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-lg font-semibold">
+              Cancel
+            </button>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" class="py-7 text-center text-slate-400">No pending orders waiting for confirmation.</td></tr>`;
+
+      const q = (document.getElementById("order-search")?.value || "").trim().toLowerCase();
+      const stFilter = document.getElementById("order-status-filter")?.value || "All";
+      const filteredOrders = allOrders.filter(o => {
+        const matchesStatus = stFilter === "All" || o.status === stFilter;
+        const hay = `${o.orderId} ${o.customerName} ${o.phone} ${o.address}`.toLowerCase();
+        const matchesQuery = !q || hay.includes(q);
+        return matchesStatus && matchesQuery;
+      });
+
+      document.getElementById("order-count-pill").textContent = `${filteredOrders.length} orders`;
+
+      const oBody = document.getElementById("orders-tbody");
+      oBody.innerHTML = filteredOrders.length ? filteredOrders.map(o => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3 px-3 font-mono-code font-semibold text-teal-800 whitespace-nowrap">${o.orderId}</td>
+          <td class="py-3 px-3">
+            <div class="font-semibold text-slate-900">${o.customerName}</div>
+            <div class="text-slate-500">${o.phone} • ${o.address}</div>
+          </td>
+          <td class="py-3 px-3 text-slate-600 max-w-xs">${o.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", ")}</td>
+          <td class="py-3 px-3 font-mono-code font-bold text-slate-900 whitespace-nowrap">৳${o.totalAmount.toLocaleString()}</td>
+          <td class="py-3 px-3 whitespace-nowrap">
+            <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full border mr-1.5 ${statusBadgeClass(o.status)}">${o.status}</span>
+            <select onchange="DataService.updateOrderStatus('${o.orderId}', this.value); renderDashboard();" class="border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white font-medium">
+              ${["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"].map(st => `<option value="${st}" ${o.status===st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" class="py-7 text-center text-slate-400">No matching orders found.</td></tr>`;
+
+      const pBody = document.getElementById("products-tbody");
+      pBody.innerHTML = products.map(p => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-2.5 px-3">
+            <div class="flex items-center gap-2.5">
+              <img src="${p.images[0]}" class="w-10 h-12 object-cover rounded-lg border border-slate-200">
+              <span class="font-semibold text-slate-900">${p.name}</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3"><span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full text-[11px] font-medium">${p.category}</span></td>
+          <td class="py-2.5 px-3"><input id="price-${p.id}" type="number" value="${p.price}" class="w-20 border border-slate-300 rounded-lg px-2 py-1 font-mono-code"></td>
+          <td class="py-2.5 px-3"><input id="stock-${p.id}" type="number" value="${p.stock}" class="w-16 border border-slate-300 rounded-lg px-2 py-1 font-mono-code"></td>
+          <td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="DataService.updateProductStockPrice('${p.id}', document.getElementById('price-${p.id}').value, document.getElementById('stock-${p.id}').value); alert('Updated!'); renderDashboard();" class="bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-lg font-semibold hover:bg-teal-100">Save</button>
+            <button type="button" onclick="if(confirm('Delete item?')) { DataService.deleteProduct('${p.id}'); renderDashboard(); }" class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg font-semibold hover:bg-rose-100">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function handleCreateProduct(e) {
+      e.preventDefault();
+      DataService.addProduct({
+        name: document.getElementById("np-name").value,
+        category: document.getElementById("np-cat").value,
+        badge: document.getElementById("np-badge").value,
+        price: document.getElementById("np-price").value,
+        oldPrice: document.getElementById("np-old").value,
+        stock: document.getElementById("np-stock").value,
+        sizes: document.getElementById("np-sizes").value,
+        colors: document.getElementById("np-colors").value,
+        imageUrl: document.getElementById("np-img").value,
+        description: document.getElementById("np-desc").value
+      });
+      document.getElementById("create-prod-form").reset();
+      renderDashboard();
+      alert("Published to live storefront!");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedLayout("admin");
+      renderDashboard();
+      switchAdminMenu(activeAdminMenu);
+    });
+  </script>
+</body>
+</html>

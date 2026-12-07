@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noor Textile House | Abayas, Shirts & Pure Fabrics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+
+  <!-- Light Warm Boutique Hero -->
+  <section class="max-w-7xl mx-auto px-4 pt-8 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-[#E6DFD5] rounded-2xl p-6 md:p-10">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block bg-[#FDF2EC] text-[#B4532A] border border-[#F3D5C5] text-xs font-semibold px-3 py-1 rounded-full">
+          Fresh Import • Dubai Georgette, Nida & Cotton Shirting
+        </span>
+        <h1 class="font-boutique text-4xl sm:text-6xl font-bold text-stone-900 leading-[1.05]">
+          Graceful Abayas, Crisp Shirts & Fine Fabrics
+        </h1>
+        <p class="text-stone-600 text-sm md:text-base max-w-xl leading-relaxed">
+          Shop authentic Dubai-sourced abayas, tailored men's shirts, and unstitched fabric yardage with instant Cash on Delivery across Bangladesh.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="shop-grid.html" class="btn-terracotta px-6 py-3 text-xs">Shop All Products</a>
+          <button onclick="openEasyOrder('prod-1')" class="btn-emerald-soft px-6 py-3 text-xs">
+            <i class="fa-solid fa-bolt mr-1"></i> Easy Order Featured Abaya
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-100 text-xs">
+          <div><strong class="text-stone-900 text-base block">100% Genuine</strong><span class="text-stone-500">Checked Fabric Quality</span></div>
+          <div><strong class="text-stone-900 text-base block">24–48 Hrs</strong><span class="text-stone-500">Fast Dhaka Delivery</span></div>
+          <div><strong class="text-stone-900 text-base block">Easy Order</strong><span class="text-stone-500">No Account Needed</span></div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+        <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=85" class="w-full h-72 object-cover rounded-xl">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=85" class="w-full h-72 object-cover rounded-xl mt-6">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Categories -->
+  <section class="max-w-7xl mx-auto px-4 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <a href="shop-grid.html" class="boutique-card p-5 flex items-center gap-4">
+        <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=400&q=80" class="w-20 h-20 object-cover rounded-xl">
+        <div>
+          <h2 class="font-boutique text-2xl font-bold text-stone-900">Abaya & Borka</h2>
+          <p class="text-xs text-stone-500">Dubai Cherry, Nida & Kaftan cuts</p>
+        </div>
+      </a>
+      <a href="shop-grid.html" class="boutique-card p-5 flex items-center gap-4">
+        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=400&q=80" class="w-20 h-20 object-cover rounded-xl">
+        <div>
+          <h2 class="font-boutique text-2xl font-bold text-stone-900">Shirts</h2>
+          <p class="text-xs text-stone-500">Formal cotton & linen band-collar</p>
+        </div>
+      </a>
+      <a href="shop-grid.html" class="boutique-card p-5 flex items-center gap-4">
+        <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=400&q=80" class="w-20 h-20 object-cover rounded-xl">
+        <div>
+          <h2 class="font-boutique text-2xl font-bold text-stone-900">Fabrics</h2>
+          <p class="text-xs text-stone-500">Unstitched silk, zoom & yardage</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Feature Products -->
+  <section class="max-w-7xl mx-auto px-4 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#B4532A]">Featured Collection</span>
+        <h2 class="font-boutique text-4xl font-bold text-stone-900">Popular Picks</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setCat('All', this)" class="cat-pill bg-[#B4532A] text-white px-4 py-1.5 rounded-full text-xs font-semibold">All</button>
+        <button onclick="setCat('Abaya/Borka', this)" class="cat-pill bg-white border border-stone-300 text-stone-700 px-4 py-1.5 rounded-full text-xs font-medium">Abaya / Borka</button>
+        <button onclick="setCat('Shirts', this)" class="cat-pill bg-white border border-stone-300 text-stone-700 px-4 py-1.5 rounded-full text-xs font-medium">Shirts</button>
+        <button onclick="setCat('Fabrics', this)" class="cat-pill bg-white border border-stone-300 text-stone-700 px-4 py-1.5 rounded-full text-xs font-medium">Fabrics</button>
+      </div>
+    </div>
+    <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Promotion Banner -->
+  <section class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-[#ECFDF5] border border-[#A7F3D0] rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1B4D3E]">Special Bundle Offer</span>
+        <h2 class="font-boutique text-3xl md:text-4xl font-bold text-stone-900 mt-1">Use Code <span class="text-[#B4532A]">NOOR15</span> For 15% Off</h2>
+        <p class="text-xs sm:text-sm text-stone-600 mt-1">Available on select Abayas, Shirts, and unstitched fabric rolls.</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="shop-grid.html" class="btn-terracotta px-5 py-2.5 text-xs">Shop Grid</a>
+        <a href="shop-list.html" class="bg-white border border-stone-300 text-stone-800 px-5 py-2.5 rounded-lg text-xs font-semibold">Shop List</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="max-w-7xl mx-auto px-4 py-10">
+    <div class="flex justify-between items-end mb-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]">Just Added</span>
+        <h2 class="font-boutique text-4xl font-bold text-stone-900">New Arrivals</h2>
+      </div>
+      <a href="shop-list.html" class="text-xs font-semibold text-[#B4532A] hover:underline">View List View →</a>
+    </div>
+    <div id="new-arrivals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-7xl mx-auto px-4 py-8">
+    <h2 class="font-boutique text-3xl font-bold text-stone-900 mb-5">Customer Reviews</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="boutique-card p-5">
+        <div class="text-amber-500 text-xs mb-2">★★★★★</div>
+        <p class="text-xs text-stone-600 leading-relaxed">"The Dubai Cherry abaya fabric feels genuinely soft and breathable. Easy Order worked smoothly."</p>
+        <p class="text-xs font-bold text-stone-900 mt-3">Farhana Rahman • Dhaka</p>
+      </div>
+      <div class="boutique-card p-5">
+        <div class="text-amber-500 text-xs mb-2">★★★★★</div>
+        <p class="text-xs text-stone-600 leading-relaxed">"Crisp cotton shirt with neat stitching. Got delivery within two days."</p>
+        <p class="text-xs font-bold text-stone-900 mt-3">Tanvir Hasan • Chattogram</p>
+      </div>
+      <div class="boutique-card p-5">
+        <div class="text-amber-500 text-xs mb-2">★★★★★</div>
+        <p class="text-xs text-stone-600 leading-relaxed">"Ordered 4 yards of borka fabric roll—great color depth and zero see-through."</p>
+        <p class="text-xs font-bold text-stone-900 mt-3">Nusrat Jahan • Bogura</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Blog -->
+  <section class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex justify-between items-end mb-5">
+      <h2 class="font-boutique text-3xl font-bold text-stone-900">From The Blog</h2>
+      <a href="blog.html" class="text-xs font-semibold text-[#B4532A] hover:underline">All Posts →</a>
+    </div>
+    <div id="home-blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    let activeCat = "All";
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".cat-pill").forEach(b => {
+        b.classList.remove("bg-[#B4532A]", "text-white", "font-semibold");
+        b.classList.add("bg-white", "border", "border-stone-300", "text-stone-700");
+      });
+      if (btn) {
+        btn.classList.remove("bg-white", "border", "border-stone-300", "text-stone-700");
+        btn.classList.add("bg-[#B4532A]", "text-white", "font-semibold");
+      }
+      renderPageProducts();
+    }
+
+    function renderPageProducts() {
+      const all = DataService.getProducts();
+      const filtered = activeCat === "All" ? all : all.filter(p => p.category === activeCat);
+      document.getElementById("featured-grid").innerHTML = filtered.map(createBoutiqueCardHTML).join("");
+      document.getElementById("new-arrivals-grid").innerHTML = all.slice(0, 4).map(createBoutiqueCardHTML).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedLayout("boutique");
+      renderPageProducts();
+      document.getElementById("home-blog-grid").innerHTML = BLOG_POSTS.map(post => `
+        <article class="boutique-card overflow-hidden">
+          <a href="blog-details.html?id=${post.id}"><img src="${post.image}" alt="${post.title}" class="w-full h-44 object-cover"></a>
+          <div class="p-4">
+            <span class="text-[11px] font-semibold text-[#B4532A]">${post.category} • ${post.date}</span>
+            <a href="blog-details.html?id=${post.id}"><h3 class="font-boutique text-xl font-bold text-stone-900 mt-1 hover:text-[#B4532A]">${post.title}</h3></a>
+            <p class="text-xs text-stone-500 mt-1.5">${post.excerpt}</p>
+          </div>
+        </article>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

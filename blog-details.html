@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. Blog Details | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <article id="blog-detail" class="max-w-4xl mx-auto px-4 py-10"></article>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSharedLayout("boutique");
+      const id = new URLSearchParams(window.location.search).get("id") || "blog-1";
+      const post = BLOG_POSTS.find(p => p.id === id) || BLOG_POSTS[0];
+      document.getElementById("blog-detail").innerHTML = `
+        <div class="boutique-card p-6 md:p-10">
+          <span class="text-xs font-semibold text-[#B4532A]">${post.category} • ${post.date} • By ${post.author}</span>
+          <h1 class="font-boutique text-4xl font-bold text-stone-900 mt-1 mb-5">${post.title}</h1>
+          <img src="${post.image}" class="w-full h-80 object-cover rounded-xl mb-6">
+          <p class="text-sm text-stone-700 leading-relaxed">${post.content}</p>
+          <a href="blog.html" class="inline-block mt-6 text-xs font-semibold text-[#B4532A]">← Back to Blog</a>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

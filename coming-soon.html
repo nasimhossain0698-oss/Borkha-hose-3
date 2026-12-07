@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16. Coming Soon | Noor Textile House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+  <div id="shared-header"></div>
+  <section class="max-w-3xl mx-auto px-4 py-16 text-center">
+    <span class="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]">Launching Soon</span>
+    <h1 class="font-boutique text-5xl font-bold text-stone-900 mt-1">New Festive Fabric Collection</h1>
+    <div id="timer" class="grid grid-cols-4 gap-3 max-w-md mx-auto my-7"></div>
+    <form onsubmit="event.preventDefault(); alert('We will notify you!'); this.reset();" class="flex max-w-md mx-auto gap-2">
+      <input type="email" required placeholder="Enter your email" class="w-full border border-stone-300 rounded-lg px-4 py-2.5 text-xs bg-white">
+      <button type="submit" class="btn-terracotta px-5 text-xs">Notify Me</button>
+    </form>
+  </section>
+  <div id="shared-footer"></div>
+  <script src="js/data-service.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    const end = Date.now() + 7 * 24 * 3600 * 1000;
+    function tick() {
+      const d = Math.max(0, end - Date.now());
+      const parts = [
+        ["Days", Math.floor(d / 86400000)],
+        ["Hours", Math.floor((d % 86400000) / 3600000)],
+        ["Mins", Math.floor((d % 3600000) / 60000)],
+        ["Secs", Math.floor((d % 60000) / 1000)]
+      ];
+      document.getElementById("timer").innerHTML = parts.map(([l, v]) => `
+        <div class="boutique-card p-3"><div class="text-2xl font-bold text-stone-900">${String(v).padStart(2,'0')}</div><div class="text-[10px] text-stone-500 uppercase">${l}</div></div>
+      `).join("");
+    }
+    tick(); setInterval(tick, 1000);
+    document.addEventListener("DOMContentLoaded", () => renderSharedLayout("boutique"));
+  </script>
+</body>
+</html>
